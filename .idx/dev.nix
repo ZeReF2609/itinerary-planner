@@ -26,7 +26,10 @@
       enable = true;
       previews = {
         web = {
-          command = ["flutter" "run" "--machine" "-d" "web-server" "--web-hostname" "0.0.0.0" "--web-port" "$PORT"];
+          # This command has been updated to solve the WebSocket security error.
+          # The --web-browser-url flag tells the Flutter dev server the correct public-facing URL,
+          # allowing the secure WebSocket connection (wss://) for hot reload to be established.
+          command = ["flutter" "run" "--machine" "-d" "web-server" "--web-hostname" "0.0.0.0" "--web-port" "$PORT" "--web-browser-url" "{{clientUrl}}"];
           manager = "flutter";
         };
         android = {
