@@ -53,9 +53,8 @@ class _ItineraryFormPageState extends State<ItineraryFormPage> {
       setState(() => _isLoading = true);
 
       try {
-        // Correction: Use FirebaseAI.instance instead of FirebaseVertexAI
         final model =
-            FirebaseAI.instance.generativeModel(model: 'gemini-1.5-flash');
+            FirebaseAI.googleAI().generativeModel(model: 'gemini-2.5-flash');
 
         final prompt =
             'Genera tres opciones de itinerario (Económico, Intermedio y Confort) '
